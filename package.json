@@ -1,0 +1,27 @@
+{
+  "name": "budgetwise-ai-personal-budget-planner",
+  "version": "1.0.0",
+  "description": "An intelligent AI Personal Budget Planner & Money Coach Chatbot powered by Google Gemini API",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^2.29.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  },
+  "keywords": [
+    "budget-planner",
+    "personal-finance",
+    "ai-chatbot",
+    "gemini-api",
+    "savings",
+    "expense-tracker"
+  ],
+  "author": "BudgetWise Team",
+  "license": "ISC"
+}

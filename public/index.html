@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BudgetWise AI - Personal Budget Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Markdown & Sanitization CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="landing-page">
+    <section class="landing-content">
+      <div class="landing-brand"><span class="brand-icon">💰</span><span>BudgetWise AI</span></div>
+      <h1>Plan smarter.<br><span class="gradient-text">Save better.</span></h1>
+      <p class="landing-description">
+        Your personal AI budget planner and money coach.
+      </p>
+      <button class="landing-cta" id="openChatBtn" type="button">Chat with BudgetWise AI <span aria-hidden="true">→</span></button>
+    </section>
+  </main>
+
+  <div class="app-layout">
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">💰</div>
+          <div class="brand-text">
+            <h2>BudgetWise AI</h2>
+            <span class="badge">PLANNER</span>
+          </div>
+        </div>
+        <button class="icon-btn mobile-close-btn" id="closeSidebarBtn" title="Close Sidebar">✕</button>
+      </div>
+
+      <div class="sidebar-content">
+        <!-- Advisor Status Card -->
+        <div class="coach-card">
+          <div class="coach-avatar-wrapper">
+            <div class="coach-avatar">💰</div>
+            <span class="status-indicator"></span>
+          </div>
+          <div class="coach-info">
+            <h3 class="coach-name">BudgetWise AI</h3>
+            <p class="coach-title">Personal Budget & Finance Planner</p>
+          </div>
+        </div>
+
+        <!-- Financial Profile Quick Card -->
+        <div class="athlete-profile-preview" id="profilePreviewCard">
+          <div class="preview-header">
+            <span class="section-label">FINANCIAL PROFILE</span>
+            <button class="text-link-btn" id="editProfileBtn">Edit</button>
+          </div>
+          <div class="profile-tags" id="profileTags">
+            <span class="profile-tag" id="tagGoal">Goal: Emergency Fund</span>
+            <span class="profile-tag" id="tagLevel">Income: ₹25,000 - ₹50,000</span>
+            <span class="profile-tag" id="tagEquip">Style: 50/30/20 Rule</span>
+          </div>
+        </div>
+
+        <!-- New Chat & Conversation History -->
+        <div class="sidebar-section">
+          <button class="new-chat-btn" id="newChatBtn" type="button">
+            <span>＋</span>
+            <span>New Conversation</span>
+          </button>
+          <span class="section-label">CONVERSATION HISTORY</span>
+          <div class="conversation-list" id="conversationList"></div>
+        </div>
+
+        <!-- Quick Budget Prompts -->
+        <div class="sidebar-section">
+          <span class="section-label">QUICK BUDGET PLANS</span>
+          <div class="quick-prompts-list">
+            <button class="prompt-chip" data-prompt="Create a 50/30/20 monthly budget plan in INR for a ₹50,000 monthly take-home income with clear rupee amounts.">
+              <span class="chip-icon">📊</span>
+              <span class="chip-text">50/30/20 Monthly Budget</span>
+            </button>
+            <button class="prompt-chip" data-prompt="How should I build a 3 to 6-month emergency fund step by step?">
+              <span class="chip-icon">🏦</span>
+              <span class="chip-text">Emergency Fund Plan</span>
+            </button>
+            <button class="prompt-chip" data-prompt="Compare the Debt Avalanche vs. Debt Snowball method and help me pick the best payoff plan.">
+              <span class="chip-icon">💳</span>
+              <span class="chip-text">Debt Payoff Strategy</span>
+            </button>
+            <button class="prompt-chip" data-prompt="Give me practical ways to audit and cut my monthly expenses without feeling deprived.">
+              <span class="chip-icon">✂️</span>
+              <span class="chip-text">Cut Monthly Expenses</span>
+            </button>
+            <button class="prompt-chip" data-prompt="Give me a simple weekly expense tracking routine and category template.">
+              <span class="chip-icon">📝</span>
+              <span class="chip-text">Weekly Expense Tracker</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button class="action-btn-secondary" id="openSettingsBtn">
+          <span class="btn-icon">⚙️</span>
+          <span>API Key & Settings</span>
+        </button>
+        <button class="action-btn-subtle" id="clearChatBtn">
+          <span class="btn-icon">🗑️</span>
+          <span>Clear Conversation</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Workspace -->
+    <main class="chat-workspace">
+      <!-- Top Navigation Header -->
+      <header class="top-nav">
+        <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" title="Menu">☰</button>
+        <div class="nav-status">
+          <span class="active-coach-badge">
+            <span class="pulse-dot"></span>
+            <span>BudgetWise AI Active</span>
+          </span>
+          <span class="model-badge" id="currentModelBadge">Gemini Flash-Lite</span>
+        </div>
+        <div class="nav-actions">
+          <button class="nav-key-btn" id="navKeyBtn" title="API Key Status">
+            <span class="key-indicator" id="keyIndicator"></span>
+            <span id="keyStatusText">API Key</span>
+          </button>
+          <button class="widget-action-btn" id="openProfileHeaderBtn" type="button" aria-label="Edit athlete profile" title="Edit athlete profile">👤</button>
+          <button class="widget-action-btn" id="clearChatHeaderBtn" type="button" aria-label="Clear conversation" title="Clear conversation">🗑</button>
+          <button class="widget-action-btn" id="closeChatBtn" type="button" aria-label="Close chat" title="Close chat">✕</button>
+        </div>
+      </header>
+
+      <!-- Chat Messages Scroll Container -->
+      <div class="chat-messages" id="chatMessages">
+        <!-- Hero Welcome (shown when no messages) -->
+        <div class="welcome-hero" id="welcomeHero">
+          <div class="hero-icon-glow">
+            <div class="hero-icon">💰</div>
+          </div>
+          <h1>Hi, I'm <span class="gradient-text">BudgetWise AI</span></h1>
+          <p class="hero-subtitle">
+            Ask me anything about monthly budgets, savings goals, expense tracking, or debt payoff.
+          </p>
+          <div class="hero-prompt-suggestions">
+            <div class="hero-chips">
+              <button class="hero-chip" data-prompt="Create a 50/30/20 monthly budget plan for my salary.">
+                50/30/20 monthly budget
+              </button>
+              <button class="hero-chip" data-prompt="How can I save more money each month and build an emergency fund?">
+                Build an emergency fund
+              </button>
+              <button class="hero-chip" data-prompt="What is the fastest way to pay off credit card debt?">
+                Pay off debt faster
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Input Dock -->
+      <footer class="input-dock">
+        <form class="input-form" id="chatForm">
+          <div class="input-wrapper">
+            <textarea
+              id="messageInput"
+              placeholder="Ask BudgetWise AI about budgets, savings, expenses, or debt..."
+              rows="1"
+              autocomplete="off"
+            ></textarea>
+            <div class="input-actions">
+              <button type="submit" class="send-btn" id="sendBtn" title="Send message (Enter)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="input-hint">
+            <span>Press <strong>Enter</strong> to send &bull; <strong>Shift + Enter</strong> for new line</span>
+            <span id="charCounter"></span>
+          </div>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <div class="history-status" id="historyStatus" role="status" aria-live="polite"></div>
+  <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Open chat with Coach Titan" aria-controls="chatMessages" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-4.4A8.4 8.4 0 1 1 20 11.5Z"></path>
+      <path d="M8.2 8.3c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.6 1.4c.1.2.1.4 0 .5l-.4.5c-.2.2-.2.3-.1.5.4.7.9 1.2 1.6 1.6.2.1.3.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.4.7c.2.1.3.2.3.4 0 .3-.2 1.1-.7 1.4-.4.4-1 .6-1.6.5-.7-.1-1.6-.5-2.7-1.5-1.4-1.2-2.2-2.7-2.3-3.5-.1-.7.1-1.2.4-1.6.2-.2.3-.3.4-.4Z"></path>
+    </svg>
+  </button>
+
+  <!-- Settings & API Key Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚡ API Key & Model Configuration</h3>
+        <button class="modal-close-btn" id="closeSettingsBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          To enable <strong>unlimited queries</strong> with zero rate limits, provide your personal Google Gemini API key. Your key is stored securely in your browser's local storage and sent directly to Google Gemini.
+        </p>
+        <div class="form-group">
+          <label for="apiKeyInput">Google Gemini API Key</label>
+          <div class="input-key-row">
+            <input type="password" id="apiKeyInput" placeholder="AIzaSy..." spellcheck="false" autocomplete="off" />
+            <button class="btn-toggle-vis" id="toggleKeyVisBtn" type="button">👁️</button>
+          </div>
+          <div class="help-link">
+            Don't have a key? <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get a free key from Google AI Studio &rarr;</a>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modelSelect">AI Model Selection</label>
+          <select id="modelSelect">
+            <option value="gemini-flash-lite-latest">Gemini Flash-Lite (Fastest - Instant Response)</option>
+            <option value="gemini-flash-latest">Gemini Flash (High Throughput)</option>
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+          </select>
+        </div>
+
+        <div class="connection-status-box" id="connectionStatusBox">
+          <span id="connStatusIcon">⚪</span>
+          <span id="connStatusText">No API key tested yet.</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="testKeyBtn" type="button">Test Connection</button>
+        <button class="btn-primary" id="saveSettingsBtn" type="button">Save & Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Financial Profile Modal -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>💰 Financial Profile & Goals</h3>
+        <button class="modal-close-btn" id="closeProfileBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Customize your financial profile so BudgetWise AI tailors every budget plan and savings strategy to your situation.
+        </p>
+        <div class="form-group">
+          <label for="profileGoal">Primary Financial Goal</label>
+          <select id="profileGoal">
+            <option value="Build Emergency Fund">Build Emergency Fund</option>
+            <option value="Monthly Expense Control">Monthly Expense Control</option>
+            <option value="Pay Off Debt Faster">Pay Off Debt Faster</option>
+            <option value="Save for a Major Purchase">Save for a Major Purchase</option>
+            <option value="Grow Long-Term Savings">Grow Long-Term Savings</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="profileLevel">Monthly Income Tier (INR)</label>
+          <select id="profileLevel">
+            <option value="Under ₹25,000 / mo">Under ₹25,000 / mo</option>
+            <option value="₹25,000 - ₹50,000 / mo">₹25,000 - ₹50,000 / mo</option>
+            <option value="₹50,000 - ₹1,00,000 / mo">₹50,000 - ₹1,00,000 / mo</option>
+            <option value="₹1,00,000+ / mo">₹1,00,000+ / mo</option>
+            <option value="Variable / Freelance">Variable / Freelance</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="profileEquipment">Preferred Budgeting Style</label>
+          <select id="profileEquipment">
+            <option value="50/30/20 Rule">50/30/20 Rule</option>
+            <option value="Zero-Based Budgeting">Zero-Based Budgeting</option>
+            <option value="Pay-Yourself-First (80/20)">Pay-Yourself-First (80/20)</option>
+            <option value="Envelope / Category Caps">Envelope / Category Caps</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="profileDiet">Top Expense Categories</label>
+          <input type="text" id="profileDiet" placeholder="e.g. Rent, groceries, dining out, utilities, transport" />
+        </div>
+        <div class="form-group">
+          <label for="profileInjuries">Current Debts or Savings Targets (INR)</label>
+          <input type="text" id="profileInjuries" placeholder="e.g. ₹50,000 credit card balance, or ₹3,00,000 emergency fund" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="saveProfileBtn" type="button">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
